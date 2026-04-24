@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autonomous Code Improvement System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #ddd;
+        }
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            background-color: #eee;
+            border: 1px solid #ddd;
+            border-bottom: none;
+            border-radius: 5px 5px 0 0;
+            margin-right: 5px;
+        }
+        .tab.active {
+            background-color: #007acc;
+            color: white;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        textarea {
+            width: 100%;
+            height: 300px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-family: monospace;
+            resize: vertical;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        select, input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #007acc;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #005a9e;
+        }
+        button:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 4px;
+            background-color: #f9f9f9;
+            border: 1px solid #eee;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .success {
+            background-color: #dff0d8;
+            border-color: #d6e9c6;
+            color: #3c763d;
+        }
+        .error {
+            background-color: #f2dede;
+            border-color: #ebccd1;
+            color: #a94442;
+        }
+        .progress-container {
+            margin: 20px 0;
+        }
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background-color: #f0f0f0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background-color: #5cb85c;
+            width: 0%;
+            transition: width 0.3s;
+        }
+        .task-info {
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #e7f3ff;
+            border-left: 4px solid #007acc;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Autonomous Code Improvement System</h1>
+        
+        <div class="tabs">
+            <div class="tab active" data-tab="improve">Single Improvement</div>
+            <div class="tab" data-tab="iterative">Iterative Improvement</div>
+            <div class="tab" data-tab="monitor">Task Monitor</div>
+            <div class="tab" data-tab="design">Geometry Design</div>
+        </div>
+        
+        <!-- Single Improvement Tab -->
+        <div class="tab-content active" id="improve-tab">
+            <div class="form-group">
+                <label for="input-code-improve">Enter your C# code:</label>
+                <textarea id="input-code-improve" placeholder="Paste your C# code here..."></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="improvement-type-improve">Improvement Type:</label>
+                <select id="improvement-type-improve">
+                    <option value="All">All Improvements</option>
+                    <option value="Performance">Performance</option>
+                    <option value="Readability">Readability</option>
+                    <option value="BugDetection">Bug Detection</option>
+                    <option value="Optimization">Optimization</option>
+                </select>
+            </div>
+            
+            <button id="submit-improve">Improve Code</button>
+            
+            <div id="result-improve" class="result hidden"></div>
+        </div>
+        
+        <!-- Iterative Improvement Tab -->
+        <div class="tab-content" id="iterative-tab">
+            <div class="form-group">
+                <label for="input-code-iterative">Enter your C# code:</label>
+                <textarea id="input-code-iterative" placeholder="Paste your C# code here..."></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="improvement-type-iterative">Improvement Type:</label>
+                <select id="improvement-type-iterative">
+                    <option value="All">All Improvements</option>
+                    <option value="Performance">Performance</option>
+                    <option value="Readability">Readability</option>
+                    <option value="BugDetection">Bug Detection</option>
+                    <option value="Optimization">Optimization</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="max-iterations">Max Iterations:</label>
+                <input type="number" id="max-iterations" value="10" min="1" max="1000">
+            </div>
+            
+            <button id="submit-iterative">Start Long-Running Task</button>
+            
+            <div id="progress-container" class="progress-container hidden">
+                <div>Progress: <span id="progress-text">0%</span></div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <div class="task-info">
+                    Task ID: <span id="task-id-display"></span><br>
+                    Status: <span id="task-status-display">Running</span>
+                </div>
+            </div>
+            
+            <div id="result-iterative" class="result hidden"></div>
+        </div>
+        
+        <!-- Task Monitor Tab -->
+        <div class="tab-content" id="monitor-tab">
+            <div class="form-group">
+                <label for="task-id-monitor">Task ID:</label>
+                <input type="text" id="task-id-monitor" placeholder="Enter task ID to monitor">
+            </div>
+            
+            <button id="check-task-status">Check Task Status</button>
+            <button id="get-all-tasks">Get All Active Tasks</button>
+            <button id="cancel-task">Cancel Task</button>
+            
+            <div id="result-monitor" class="result hidden"></div>
+        </div>
+        
+        <!-- Geometry Design Tab -->
+        <div class="tab-content" id="design-tab">
+            <h3>Generate 3D Geometry</h3>
+            <div class="form-group">
+                <label for="geometry-type">Geometry Type:</label>
+                <select id="geometry-type">
+                    <option value="lattice">Lattice Structure</option>
+                    <option value="sphere">Sphere</option>
+                    <option value="cylinder">Cylinder</option>
+                </select>
+            </div>
+            
+            <div id="geometry-params">
+                <!-- Parameters will be dynamically loaded based on selection -->
+            </div>
+            
+            <button id="generate-geometry">Generate Geometry</button>
+            
+            <div id="result-design" class="result hidden"></div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Tab switching
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // Remove active class from all tabs and content
+                    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                    
+                    // Add active class to clicked tab and corresponding content
+                    tab.classList.add('active');
+                    const tabId = `${tab.getAttribute('data-tab')}-tab`;
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+            
+            // Single improvement
+            document.getElementById('submit-improve').addEventListener('click', async () => {
+                const code = document.getElementById('input-code-improve').value;
+                const improvementType = document.getElementById('improvement-type-improve').value;
+                
+                if (!code.trim()) {
+                    alert('Please enter some code to improve');
+                    return;
+                }
+                
+                const resultDiv = document.getElementById('result-improve');
+                resultDiv.classList.remove('hidden');
+                resultDiv.textContent = 'Processing...';
+                
+                try {
+                    const response = await fetch('/api/codeimprovement/improve', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            code: code,
+                            improvementType: improvementType
+                        })
+                    });
+                    
+                    const result = await response.json();
+                    
+                    if (response.ok) {
+                        resultDiv.className = 'result success';
+                        resultDiv.innerHTML = `
+                            <h3>Improvement Results</h3>
+                            <h4>Potential Bugs Found:</h4>
+                            <ul>${result.potentialBugs.map(bug => `<li>${bug}</li>`).join('')}</ul>
+                            <h4>Improved Code:</h4>
+                            <pre>${escapeHtml(result.improvedCode)}</pre>
+                        `;
+                    } else {
+                        resultDiv.className = 'result error';
+                        resultDiv.textContent = `Error: ${result.message}`;
+                    }
+                } catch (error) {
+                    resultDiv.className = 'result error';
+                    resultDiv.textContent = `Error: ${error.message}`;
+                }
+            });
+            
+            // Iterative improvement
+            let taskMonitorInterval = null;
+            
+            document.getElementById('submit-iterative').addEventListener('click', async () => {
+                const code = document.getElementById('input-code-iterative').value;
+                const improvementType = document.getElementById('improvement-type-iterative').value;
+                const maxIterations = parseInt(document.getElementById('max-iterations').value);
+                
+                if (!code.trim()) {
+                    alert('Please enter some code to improve');
+                    return;
+                }
+                
+                const resultDiv = document.getElementById('result-iterative');
+                resultDiv.classList.add('hidden');
+                
+                const progressContainer = document.getElementById('progress-container');
+                progressContainer.classList.remove('hidden');
+                
+                try {
+                    const response = await fetch('/api/taskmanagement/start-task', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            code: code,
+                            improvementType: improvementType,
+                            maxIterations: maxIterations
+                        })
+                    });
+                    
+                    const result = await response.json();
+                    
+                    if (response.ok) {
+                        const taskId = result.taskId;
+                        document.getElementById('task-id-display').textContent = taskId;
+                        
+                        // Start monitoring the task
+                        if (taskMonitorInterval) clearInterval(taskMonitorInterval);
+                        await monitorTask(taskId);
+                        taskMonitorInterval = setInterval(() => monitorTask(taskId), 3000);
+                    } else {
+                        progressContainer.classList.add('hidden');
+                        resultDiv.classList.remove('hidden');
+                        resultDiv.className = 'result error';
+                        resultDiv.textContent = `Error: ${result.message}`;
+                    }
+                } catch (error) {
+                    progressContainer.classList.add('hidden');
+                    resultDiv.classList.remove('hidden');
+                    resultDiv.className = 'result error';
+                    resultDiv.textContent = `Error: ${error.message}`;
+                }
+            });
+            
+            // Task monitoring
+            document.getElementById('check-task-status').addEventListener('click', async () => {
+                const taskId = document.getElementById('task-id-monitor').value.trim();
+                
+                if (!taskId) {
+                    alert('Please enter a task ID');
+                    return;
+                }
+                
+                await checkTaskStatus(taskId);
+            });
+            
+            document.getElementById('get-all-tasks').addEventListener('click', async () => {
+                try {
+                    const response = await fetch('/api/taskmanagement/all-tasks', {
+                        method: 'GET',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        }
+                    });
+                    
+                    const result = await response.json();
+                    
+                    const resultDiv = document.getElementById('result-monitor');
+                    resultDiv.classList.remove('hidden');
+                    
+                    if (response.ok) {
+                        resultDiv.className = 'result success';
+                        resultDiv.innerHTML = `
+                            <h3>Active Tasks (${result.tasks.length})</h3>
+                            ${result.tasks.length > 0 
+                                ? result.tasks.map(task => `
+                                    <div style="margin-bottom: 15px; padding: 10px; border: 1px solid #ccc;">
+                                        <strong>Task ID:</strong> ${task.taskId}<br>
+                                        <strong>Status:</strong> ${task.status}<br>
+                                        <strong>Progress:</strong> ${task.progress}%<br>
+                                        <strong>Completed:</strong> ${task.completedIterations}/${task.totalIterations}<br>
+                                        <strong>Start Time:</strong> ${new Date(task.startTime).toLocaleString()}
+                                    </div>
+                                `).join('')
+                                : '<p>No active tasks</p>'
+                            }
+                        `;
+                    } else {
+                        resultDiv.className = 'result error';
+                        resultDiv.textContent = `Error: ${result.message}`;
+                    }
+                } catch (error) {
+                    const resultDiv = document.getElementById('result-monitor');
+                    resultDiv.classList.remove('hidden');
+                    resultDiv.className = 'result error';
+                    resultDiv.textContent = `Error: ${error.message}`;
+                }
+            });
+            
+            document.getElementById('cancel-task').addEventListener('click', async () => {
+                const taskId = document.getElementById('task-id-monitor').value.trim();
+                
+                if (!taskId) {
+                    alert('Please enter a task ID');
+                    return;
+                }
+                
+                try {
+                    const response = await fetch(`/api/taskmanagement/cancel-task/${taskId}`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        }
+                    });
+                    
+                    const result = await response.json();
+                    
+                    const resultDiv = document.getElementById('result-monitor');
+                    resultDiv.classList.remove('hidden');
+                    
+                    if (response.ok) {
+                        resultDiv.className = 'result success';
+                        resultDiv.textContent = `Task ${taskId} cancellation initiated: ${result.message}`;
+                    } else {
+                        resultDiv.className = 'result error';
+                        resultDiv.textContent = `Error: ${result.message}`;
+                    }
+                } catch (error) {
+                    const resultDiv = document.getElementById('result-monitor');
+                    resultDiv.classList.remove('hidden');
+                    resultDiv.className = 'result error';
+                    resultDiv.textContent = `Error: ${error.message}`;
+                }
+            });
+            
+            // Geometry design tab
+            const geometryTypeSelect = document.getElementById('geometry-type');
+            const geometryParamsDiv = document.getElementById('geometry-params');
+            
+            // Initial params load
+            loadGeometryParams();
+            
+            geometryTypeSelect.addEventListener('change', loadGeometryParams);
+            
+            document.getElementById('generate-geometry').addEventListener('click', async () => {
+                const geometryType = geometryTypeSelect.value;
+                const params = {};
+                
+                // Collect all parameter values
+                document.querySelectorAll('#geometry-params input, #geometry-params select').forEach(input => {
+                    if (input.type === 'number') {
+                        params[input.id.replace('param-', '')] = parseFloat(input.value) || 0;
+                    } else if (input.type === 'range') {
+                        params[input.id.replace('param-', '')] = parseFloat(input.value) || 0;
+                    } else {
+                        params[input.id.replace('param-', '')] = input.value;
+                    }
+                });
+                
+                const resultDiv = document.getElementById('result-design');
+                resultDiv.classList.remove('hidden');
+                resultDiv.textContent = 'Generating geometry...';
+                
+                try {
+                    const response = await fetch('/api/design/generate', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            type: geometryType,
+                            ...params
+                        })
+                    });
+                    
+                    const result = await response.json();
+                    
+                    if (response.ok) {
+                        resultDiv.className = 'result success';
+                        resultDiv.innerHTML = `
+                            <h3>Generation Successful</h3>
+                            <p>${result.message}</p>
+                            <p>Vertices: ${result.geometry.vertices.length}, Faces: ${result.geometry.faces.length}</p>
+                        `;
+                    } else {
+                        resultDiv.className = 'result error';
+                        resultDiv.textContent = `Error: ${result.message}`;
+                    }
+                } catch (error) {
+                    resultDiv.className = 'result error';
+                    resultDiv.textContent = `Error: ${error.message}`;
+                }
+            });
+            
+            // Helper functions
+            async function monitorTask(taskId) {
+                try {
+                    const response = await fetch(`/api/taskmanagement/task-status/${taskId}`, {
+                        method: 'GET',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        }
+                    });
+                    
+                    const result = await response.json();
+                    
+                    if (response.ok) {
+                        // Update progress bar
+                        document.getElementById('progress-fill').style.width = `${result.progress}%`;
+                        document.getElementById('progress-text').textContent = `${result.progress}%`;
+                        
+                        // Update status info
+                        document.getElementById('task-status-display').textContent = result.status;
+                        
+                        // If task is completed, stop monitoring
+                        if (result.status === 'Completed' || result.status === 'Error' || result.status === 'Cancelled') {
+                            if (taskMonitorInterval) {
+                                clearInterval(taskMonitorInterval);
+                                taskMonitorInterval = null;
+                            }
+                            
+                            const resultDiv = document.getElementById('result-iterative');
+                            resultDiv.classList.remove('hidden');
+                            
+                            if (result.status === 'Completed') {
+                                resultDiv.className = 'result success';
+                                resultDiv.innerHTML = `
+                                    <h3>Task Completed Successfully</h3>
+                                    <p>Completed ${result.completedIterations} of ${result.totalIterations} iterations</p>
+                                    <h4>Final Code:</h4>
+                                    <pre>${escapeHtml(result.currentCode)}</pre>
+                                `;
+                            } else if (result.status === 'Error') {
+                                resultDiv.className = 'result error';
+                                resultDiv.textContent = `Task failed: ${result.message}`;
+                            } else {
+                                resultDiv.className = 'result';
+                                resultDiv.textContent = `Task was ${result.status.toLowerCase()}: ${result.message}`;
+                            }
+                        }
+                    }
+                } catch (error) {
+                    console.error('Error monitoring task:', error);
+                }
+            }
+            
+            async function checkTaskStatus(taskId) {
+                try {
+                    const response = await fetch(`/api/taskmanagement/task-status/${taskId}`, {
+                        method: 'GET',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        }
+                    });
+                    
+                    const result = await response.json();
+                    
+                    const resultDiv = document.getElementById('result-monitor');
+                    resultDiv.classList.remove('hidden');
+                    
+                    if (response.ok) {
+                        resultDiv.className = 'result success';
+                        resultDiv.innerHTML = `
+                            <h3>Task Status: ${result.status}</h3>
+                            <p><strong>Progress:</strong> ${result.progress}% (${result.completedIterations}/${result.totalIterations})</p>
+                            <p><strong>Start Time:</strong> ${new Date(result.startTime).toLocaleString()}</p>
+                            ${result.finishTime ? `<p><strong>Finish Time:</strong> ${new Date(result.finishTime).toLocaleString()}</p>` : ''}
+                            <p><strong>Current Code Preview:</strong></p>
+                            <pre style="max-height: 200px;">${escapeHtml(result.currentCode.substring(0, 500))}${result.currentCode.length > 500 ? '...' : ''}</pre>
+                        `;
+                    } else {
+                        resultDiv.className = 'result error';
+                        resultDiv.textContent = `Error: ${result.message}`;
+                    }
+                } catch (error) {
+                    const resultDiv = document.getElementById('result-monitor');
+                    resultDiv.classList.remove('hidden');
+                    resultDiv.className = 'result error';
+                    resultDiv.textContent = `Error: ${error.message}`;
+                }
+            }
+            
+            function loadGeometryParams() {
+                const geometryType = geometryTypeSelect.value;
+                
+                // Define parameters for each geometry type
+                const paramDefinitions = {
+                    lattice: [
+                        { id: 'dimensions', label: 'Dimensions (x,y,z)', type: 'text', defaultValue: '10,10,10' },
+                        { id: 'cellSize', label: 'Cell Size', type: 'number', defaultValue: '2.0' },
+                        { id: 'wallThickness', label: 'Wall Thickness', type: 'number', defaultValue: '0.5' }
+                    ],
+                    sphere: [
+                        { id: 'position', label: 'Position (x,y,z)', type: 'text', defaultValue: '0,0,0' },
+                        { id: 'radius', label: 'Radius', type: 'number', defaultValue: '5.0' },
+                        { id: 'subdivisions', label: 'Subdivisions', type: 'number', defaultValue: '3' }
+                    ],
+                    cylinder: [
+                        { id: 'position', label: 'Position (x,y,z)', type: 'text', defaultValue: '0,0,0' },
+                        { id: 'radius', label: 'Radius', type: 'number', defaultValue: '3.0' },
+                        { id: 'height', label: 'Height', type: 'number', defaultValue: '8.0' },
+                        { id: 'resolution', label: 'Resolution', type: 'number', defaultValue: '16' }
+                    ]
+                };
+                
+                const params = paramDefinitions[geometryType] || [];
+                
+                geometryParamsDiv.innerHTML = params.map(param => `
+                    <div class="form-group">
+                        <label for="param-${param.id}">${param.label}:</label>
+                        <input type="${param.type}" id="param-${param.id}" value="${param.defaultValue}">
+                    </div>
+                `).join('');
+            }
+            
+            function escapeHtml(text) {
+                return text
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/\n/g, "<br>");
+            }
+        });
+    </script>
+</body>
+</html>
